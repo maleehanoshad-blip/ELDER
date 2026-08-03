@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara | Nearby Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+         :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        :root { --site-bg: #F5E6CC; --accent: #4F46E5; }
+        body { background-color: var(--site-bg); font-family: sans-serif; padding-bottom: 50px; }
+        .provider-card { background: white; border-radius: 20px; padding: 20px; margin-bottom: 15px; border: none; transition: 0.3s; }
+        .btn-call { background: var(--accent); color: white; border-radius: 50px; font-weight: bold; border: none; padding: 10px 25px; text-decoration: none; display: inline-block; }
+        .btn-call:hover { background: #3b36b8; color: white; }
+        .badge-tag { background: #EEF2FF; color: #4F46E5; font-size: 11px; font-weight: bold; padding: 5px 12px; border-radius: 50px; }
+        .back-btn { font-weight: 700; color: #333; text-decoration: none; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+     <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<div class="container py-4">
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left me-2"></i>Back TO Home page</a>
+    
+    <div class="mb-4">
+        <h2 class="fw-bold" id="categoryTitle">Service Details</h2>
+        <!-- <p class="text-muted">Apke area mein 5 behtreen providers mil gaye hain:</p> -->
+    </div>
+
+    <div id="providerList">
+        </div>
+</div>
+
+<script>
+    // Tamam 6 categories ka data
+    const serviceData = {
+        
+        medicine: {
+            title: "Medicine Delivery",
+            list: [
+                { name: "Al-Hamd Pharmacy", info: "24 Hours Open", dist: "0.4 km", phone: "03001111111" },
+                { name: "City Medical Store", info: "Home Delivery Available", dist: "1.2 km", phone: "03002222222" },
+                { name: "Clinix Plus", info: "Genuine Medicines", dist: "2.1 km", phone: "03003333333" },
+                { name: "Fazal Din Pharma", info: "Discount on Bills", dist: "3.5 km", phone: "03004444444" },
+                { name: "Standard Chemist", info: "Fast Rider Service", dist: "4.0 km", phone: "03005555555" }
+            ]
+        },
+        glasses: {
+            title: "Opticians & Glasses",
+            list: [
+                { name: "Vision Optical", info: "Eye Testing & Frames", dist: "0.9 km", phone: "03101111111" },
+                { name: "Sight Care", info: "Repairing in 1 Hour", dist: "1.5 km", phone: "03102222222" },
+                { name: "Ideal Optics", info: "Imported Lenses", dist: "2.8 km", phone: "03103333333" },
+                { name: "Focus Eye Shop", info: "Sun-glasses Specialist", dist: "3.2 km", phone: "03104444444" },
+                { name: "Optic Point", info: "Checkup available", dist: "5.0 km", phone: "03105555555" }
+            ]
+        },
+        mobile: {
+            title: "Mobile Repairing",
+            list: [
+                { name: "Zubair Mobile Lab", info: "Screen & Battery Fix", dist: "0.5 km", phone: "03201111111" },
+                { name: "Technical Ali", info: "Software & Unlocking", dist: "1.3 km", phone: "03202222222" },
+                { name: "Mobile Zone", info: "All Accessories", dist: "2.4 km", phone: "03203333333" },
+                { name: "Phone Doctor", info: "Home Service Available", dist: "3.8 km", phone: "03204444444" },
+                { name: "Smart Fixer", info: "Hardware Expert", dist: "4.2 km", phone: "03205555555" }
+            ]
+        },
+        rashan: {
+            title: "Rashan & Grocery",
+            list: [
+                { name: "Punjab Grocery", info: "Fresh Vegetables/Rashan", dist: "0.6 km", phone: "03301111111" },
+                { name: "Madina Cash & Carry", info: "Wholesale Rates", dist: "1.0 km", phone: "03302222222" },
+                { name: "Bismillah Store", info: "Home Delivery in 30m", dist: "2.5 km", phone: "03303333333" },
+                { name: "Green Mart", info: "Fresh Fruits/Milk", dist: "3.1 km", phone: "03304444444" },
+                { name: "Apna Store", info: "Monthly Packages", dist: "4.5 km", phone: "03305555555" }
+            ]
+        },
+        nurse: {
+            title: "Nurse & Caretaker",
+            list: [
+                { name: "Sister Perveen", info: "10 Years Experience", dist: "1.2 km", phone: "03401111111" },
+                { name: "Life Care Agency", info: "Certified Nursing Staff", dist: "2.0 km", phone: "03402222222" },
+                { name: "Ahmed Caretaker", info: "Elderly Care Expert", dist: "3.3 km", phone: "03403333333" },
+                { name: "Home Nursing Sol.", info: "Patient Attendant", dist: "4.1 km", phone: "03404444444" },
+                { name: "Healing Hands", info: "Day/Night Shifts", dist: "5.5 km", phone: "03405555555" }
+            ]
+        },
+        laundry: {
+            title: "Laundry & Dry Cleaning",
+            list: [
+                { name: "White Cloud Laundry", info: "Wash & Fold", dist: "0.7 km", phone: "03501111111" },
+                { name: "Express Dry Clean", info: "Steam Ironing", dist: "1.4 km", phone: "03502222222" },
+                { name: "Sparkle Cleaners", info: "Free Pickup & Drop", dist: "2.9 km", phone: "03503333333" },
+                { name: "Super Wash", info: "Carpet Cleaning too", dist: "3.6 km", phone: "03504444444" },
+                { name: "Snow White", info: "Wedding Clothes Expert", dist: "4.8 km", phone: "03505555555" }
+            ]
+        }
+    };
+
+    // URL se check karna ke kaunsa button dabaya
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat') || 'medicine';
+    const currentData = serviceData[cat];
+
+    // Page update karna
+    document.getElementById('categoryTitle').innerText = currentData.title;
+    const listContainer = document.getElementById('providerList');
+
+    currentData.list.forEach(item => {
+        listContainer.innerHTML += `
+            <div class="provider-card d-flex justify-content-between align-items-center shadow-sm">
+                <div>
+                    <span class="badge-tag mb-2 d-inline-block">Sahara Verified</span>
+                    <h5 class="fw-bold mb-1">${item.name}</h5>
+                    <p class="mb-1 text-muted small">${item.info}</p>
+                    <p class="mb-0 small fw-bold text-primary"><i class="fa-solid fa-location-dot me-1"></i> ${item.dist} away</p>
+                </div>
+                <a href="tel:${item.phone}" class="btn btn-call shadow-sm">
+                    <i class="fa-solid fa-phone me-1"></i> Call
+                </a>
+            </div>
+        `;
+    });
+</script>
+
+</body>
+</html>

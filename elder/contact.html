@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Sahara Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --card-white: #FFFFFF;
+            --footer-dark: #111111;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; color: #1A1A1A; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px); padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; }
+
+        /* --- HERO --- */
+        .contact-hero { padding: 80px 20px 40px; text-align: center; }
+        .contact-hero h1 { font-weight: 800; font-size: 3rem; letter-spacing: -1.5px; }
+
+        /* --- FORM CARD --- */
+        .form-side { 
+            background: white; 
+            padding: 50px; 
+            border-radius: 35px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+            height: 100%;
+        }
+        .form-label { font-weight: 700; font-size: 12px; text-transform: uppercase; color: #888; margin-bottom: 8px; display: block; }
+        .form-control { border-radius: 12px; padding: 14px; border: 2px solid #f0f0f0; margin-bottom: 20px; font-size: 14px; transition: 0.3s; }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); outline: none; }
+        
+        .send-btn { 
+            background: var(--accent); color: white; border: none; width: 100%; 
+            padding: 16px; border-radius: 12px; font-weight: 800; transition: 0.3s; 
+        }
+        .send-btn:hover { background: #3d34c5; transform: translateY(-2px); }
+
+        /* --- MAP CARD --- */
+        .map-side { 
+            min-height: 500px; 
+            border-radius: 35px; 
+            overflow: hidden; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            border: 1px solid white;
+            height: 100%;
+        }
+
+        /* --- QUICK CONTACT BOXES --- */
+        .quick-contact { margin: 60px 0; text-align: center; }
+        .icon-box { background: white; padding: 30px; border-radius: 25px; height: 100%; transition: 0.3s; border: 1px solid rgba(0,0,0,0.02); }
+        .icon-box:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.05); }
+        .icon-box i { color: var(--accent); font-size: 28px; margin-bottom: 15px; }
+
+         footer { background: var(--footer-dark); color: #888; padding: 60px 0 30px; margin-top: 80px; }
+        .footer-logo { color: white; font-weight: 800; font-size: 24px; margin-bottom: 20px; display: block; }
+        /* Body se extra space hatane ke liye */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Side scrolling khatam karne ke liye */
+}
+
+footer {
+    width: 100%;
+    background: var(--footer-dark);
+    color: #888;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    /* Ye line ensure karegi ke footer poora phaylay */
+    position: relative; 
+    left: 0;
+    right: 0;
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1>Get in <span style="color: var(--accent);">Touch</span></h1>
+            <p class="text-muted">We are here to support you 24/7. Drop a message or visit our office.</p>
+        </div>
+    </section>
+
+    <!-- MAIN SECTION -->
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <!-- FORM SIDE -->
+            <div class="col-lg-6">
+                <div class="form-side">
+                    <h3 class="fw-800 mb-4">Send a Message</h3>
+                    <form onsubmit="event.preventDefault(); alert('Message Received!');">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter your name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" placeholder="name@example.com" required>
+                            </div>
+                        </div>
+
+                        <label class="form-label">Subject</label>
+                        <select class="form-control">
+                            <option disabled selected>Choose a category</option>
+                            <option>Booking Issue</option>
+                            <option>Partner Inquiry</option>
+                            <option>General Support</option>
+                        </select>
+
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Write your message here..." required></textarea>
+
+                        <button class="send-btn" type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- MAP SIDE -->
+            <div class="col-lg-6">
+                <div class="map-side">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.31399252169!2d67.0581!3d24.8719!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33ee0a4800001%3A0x6a00000000000000!2sKarachi!5e0!3m2!1sen!2spk!4v1710000000000!5m2!1sen!2spk" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK CONTACT BOXES -->
+        <div class="row g-4 quick-contact">
+            <div class="col-md-4">
+                <div class="icon-box">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <h6 class="fw-bold">Call Support</h6>
+                    <p class="small text-muted mb-0">+92 21 3456 7890</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="icon-box">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h6 class="fw-bold">WhatsApp Help</h6>
+                    <p class="small text-muted mb-0">0300 123 4567</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="icon-box">
+                    <i class="fa-solid fa-envelope-open-text"></i>
+                    <h6 class="fw-bold">Official Email</h6>
+                    <p class="small text-muted mb-0">sahara@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer se pehle wala container yahan band hona chahiye -->
+</div> 
+
+<footer class="container-fluid"> <!-- container-fluid use karne se background full width ho jata hai -->
+    <div class="container text-center">
+        <span class="footer-logo">SAHARA</span>
+        <p class="mb-4">Building a better, more supported Pakistan, one home at a time.</p>
+        <div class="border-top border-secondary pt-4 mt-4">
+            <p class="small">&copy; 2026 Sahara - Olympic Tech Project. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

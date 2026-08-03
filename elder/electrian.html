@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara | Our Electricians</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --card-white: #FFFFFF;
+            --text-muted: #6B7280;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; padding: 20px 0; }
+        
+        .header-section { text-align: center; margin-bottom: 35px; }
+        .back-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 14px; }
+
+        .worker-card {
+            background: var(--card-white);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.8);
+            transition: 0.3s;
+        }
+
+        .worker-card:hover { transform: scale(1.02); }
+
+        .worker-pic {
+            width: 85px;
+            height: 85px;
+            border-radius: 18px;
+            object-fit: cover;
+            margin-right: 18px;
+            border: 2px solid #F0F0F0;
+        }
+
+        .info-content { flex-grow: 1; }
+        .info-content h5 { margin: 0 0 4px 0; font-weight: 800; color: #1F2937; font-size: 17px; }
+        
+        .badge-specialty {
+            background: #EEF2FF;
+            color: var(--accent);
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .meta-text { font-size: 13px; color: var(--text-muted); margin-bottom: 2px; display: flex; align-items: center; }
+        .meta-text i { width: 18px; color: var(--accent); }
+
+        .rating-stars { color: #F59E0B; font-size: 12px; font-weight: 700; }
+        
+        .call-action {
+            background: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+            transition: 0.2s;
+        }
+        .call-action:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<div class="container">
+    <div class="header-section">
+        <!-- <a href="index.html" class="back-link"><i class="fa-solid fa-chevron-left"></i> Back to Services</a> -->
+        <h2 class="fw-800 mt-2">Expert Electricians</h2>
+        <p class="text-secondary">Verified professionals near you</p>
+    </div>
+
+    <!-- 1. Ahmed Ali -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Ahmed+Ali&background=4F46E5&color=fff&size=128" alt="Ahmed" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">Short Circuit Expert</span>
+            <h5>Ahmed Ali</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 4.9 (128 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> Gulshan-e-Iqbal</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 30 mins</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- 2. Muhammad Rizwan -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Rizwan&background=4F46E5&color=fff&size=128" alt="Rizwan" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">Wiring & Fitting</span>
+            <h5>M. Rizwan</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 4.8 (95 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> North Nazimabad</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 45 mins</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- 3. Sajid Khan -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Sajid+Khan&background=4F46E5&color=fff&size=128" alt="Sajid" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">UPS & Solar Tech</span>
+            <h5>Sajid Khan</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 4.7 (210 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> DHA Phase 6</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 20 mins</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- 4. Imran Malik -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Imran&background=4F46E5&color=fff&size=128" alt="Imran" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">General Repairs</span>
+            <h5>Imran Malik</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 4.6 (56 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> Johar Block 14</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 1 hour</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- 5. Zohaib Hassan -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Zohaib&background=4F46E5&color=fff&size=128" alt="Zohaib" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">Appliance Repair</span>
+            <h5>Zohaib Hassan</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 5.0 (12 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> Clifton Block 5</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 40 mins</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+    <!-- 6. Bilal Ahmed -->
+    <div class="worker-card">
+        <img src="https://ui-avatars.com/api/?name=Bilal&background=4F46E5&color=fff&size=128" alt="Bilal" class="worker-pic">
+        <div class="info-content">
+            <span class="badge-specialty">Ceiling Fan & Lights</span>
+            <h5>Bilal Ahmed</h5>
+            <div class="rating-stars"><i class="fa-solid fa-star"></i> 4.5 (88 Jobs)</div>
+            <div class="meta-text"><i class="fa-solid fa-location-dot"></i> Malir Cantt</div>
+            <div class="meta-text"><i class="fa-solid fa-clock"></i> Arrives in 50 mins</div>
+        </div>
+        <a href="tel:+923001234567" class="call-action"><i class="fa-solid fa-phone"></i></a>
+    </div>
+
+</div>
+
+</body>
+</html>

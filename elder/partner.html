@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Partner | Sahara Professional Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --card-white: #FFFFFF;
+            --footer-dark: #111111;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; color: #1A1A1A; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px); padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 10px 25px; border: none; font-weight: 700; }
+
+        /* --- HERO --- */
+        .hero { padding: 120px 20px 80px; text-align: center; background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(245,230,204,0) 100%); }
+        .hero h1 { font-weight: 800; font-size: 3.8rem; letter-spacing: -2px; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 20px auto; color: #555; }
+
+        /* --- SERVICE GRID --- */
+        .service-tag { 
+            display: inline-block; padding: 10px 20px; background: white; border-radius: 50px; 
+            margin: 5px; font-weight: 700; font-size: 13px; border: 1px solid #eee; transition: 0.3s;
+        }
+        .service-tag:hover { background: var(--accent); color: white; transform: translateY(-3px); }
+        .tag-urgent { border: 1px solid var(--urgent); color: var(--urgent); }
+
+        /* --- INFO SECTIONS --- */
+        .section-label { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 3px; color: #8a7d65; margin-bottom: 30px; display: flex; align-items: center; }
+        .section-label::after { content: ""; flex: 1; height: 1px; background: #dccfb8; margin-left: 20px; }
+
+        .info-card { background: white; border-radius: 25px; padding: 40px; height: 100%; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 20px 40px rgba(0,0,0,0.04); }
+        
+        /* --- FORM --- */
+        .partner-card { background: white; border-radius: 35px; padding: 50px; box-shadow: 0 30px 60px rgba(0,0,0,0.08); }
+        .form-control { border-radius: 15px; padding: 15px 20px; border: 2px solid #f0f0f0; margin-bottom: 20px; }
+        .submit-btn { background: var(--accent); color: white; border: none; width: 100%; padding: 20px; border-radius: 18px; font-weight: 800; font-size: 16px; transition: 0.4s; }
+        .submit-btn:hover { background: #3d34c5; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3); }
+
+         footer { background: var(--footer-dark); color: #888; padding: 60px 0 30px; margin-top: 80px; }
+        .footer-logo { color: white; font-weight: 800; font-size: 24px; margin-bottom: 20px; display: block; }
+        /* Body se extra space hatane ke liye */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Side scrolling khatam karne ke liye */
+}
+
+footer {
+    width: 100%;
+    background: var(--footer-dark);
+    color: #888;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    /* Ye line ensure karegi ke footer poora phaylay */
+    position: relative; 
+    left: 0;
+    right: 0;
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1 id="mainTitle">Turn Your Skill Into <br><span style="color: var(--accent);">Financial Freedom</span></h1>
+            <p id="subTitle">Join Pakistan's fastest growing network for Home & Emergency Services.</p>
+            
+            <!-- <div class="mt-5">
+                <span class="service-tag">Electrician</span>
+                <span class="service-tag">Plumber</span>
+                <span class="service-tag">Carpenter</span>
+                <span class="service-tag">AC Technician</span>
+                <span class="service-tag tag-urgent"><i class="fa-solid fa-truck-medical me-2"></i>Urgent Medicine</span>
+                <span class="service-tag tag-urgent"><i class="fa-solid fa-user-nurse me-2"></i>Emergency Nursing</span>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- CONTENT SECTION 1: HOW IT WORKS -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fa-solid fa-id-card-clip fs-1 mb-3 text-primary"></i>
+                    <h5 class="fw-800">Verified Profile</h5>
+                    <p class="text-muted small">Complete your registration and get a professional verified badge on the Sahara App.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fa-solid fa-wallet fs-1 mb-3 text-success"></i>
+                    <h5 class="fw-800">Weekly Payouts</h5>
+                    <p class="text-muted small">No more waiting. Get your hard-earned money transferred every Friday directly.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-card">
+                    <i class="fa-solid fa-headset fs-1 mb-3 text-danger"></i>
+                    <h5 class="fw-800">Partner Support</h5>
+                    <p class="text-muted small">Dedicated 24/7 helpline for all our partners to ensure a smooth work experience.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SECTION: FORM & STATS -->
+    <div class="container py-5">
+        <div class="row g-5">
+            <!-- Form -->
+            <div class="col-lg-7">
+                <div class="section-label">Apply for Partnership</div>
+                <div class="partner-card">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="fw-bold small mb-2">Full Name</label>
+                                <input type="text" class="form-control" placeholder="Enter Name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold small mb-2">Contact Number</label>
+                                <input type="tel" class="form-control" placeholder="03xx-xxxxxxx">
+                            </div>
+                        </div>
+                        
+                        <label class="fw-bold small mb-2">Select Your Profession</label>
+                        <select class="form-control">
+                            <option disabled selected>Select Skill</option>
+                            <option>Medicine Delivery (Urgent)</option>
+                            <option>Emergency Nursing</option>
+                            <option>Electrician</option>
+                            <option>Plumbing Expert</option>
+                            <option>AC & Cooling</option>
+                            <option>Carpenter</option>
+                            <option>General Home Cleaning</option>
+                        </select>
+
+                        <label class="fw-bold small mb-2">Your City</label>
+                        <input type="text" class="form-control" placeholder="Karachi / Lahore / Islamabad">
+                        
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="terms">
+                            <label class="form-check-label small text-muted" for="terms">
+                                I agree to Sahara's Partner Terms and Conditions.
+                            </label>
+                        </div>
+                        
+                        <button class="submit-btn" type="submit">Send Application</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Stats & Benefits -->
+            <div class="col-lg-5">
+                <div class="section-label">Success Metrics</div>
+                <div class="p-4 mb-4 rounded-4 bg-white border border-primary border-opacity-25">
+                    <h2 class="fw-800 text-primary mb-0">5,000+</h2>
+                    <p class="small fw-bold text-uppercase text-muted">Active Jobs Monthly</p>
+                </div>
+                <div class="p-4 mb-4 rounded-4 bg-white border border-success border-opacity-25">
+                    <h2 class="fw-800 text-success mb-0">Rs. 80k+</h2>
+                    <p class="small fw-bold text-uppercase text-muted">Potential Monthly Earnings</p>
+                </div>
+                <div class="p-4 rounded-4 bg-white border border-danger border-opacity-25">
+                    <h2 class="fw-800 text-danger mb-0">98%</h2>
+                    <p class="small fw-bold text-uppercase text-muted">Partner Satisfaction Rate</p>
+                </div>
+                
+                <div class="mt-5 p-4 rounded-4" style="background: var(--accent); color: white;">
+                    <h5 class="fw-800 mb-3">Professional Kit</h5>
+                    <p class="small opacity-75">All Sahara partners receive a professional toolkit, uniform, and identity card upon successful verification.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer se pehle wala container yahan band hona chahiye -->
+</div> 
+
+<footer class="container-fluid"> <!-- container-fluid use karne se background full width ho jata hai -->
+    <div class="container text-center">
+        <span class="footer-logo">SAHARA</span>
+        <p class="mb-4">Building a better, more supported Pakistan, one home at a time.</p>
+        <div class="border-top border-secondary pt-4 mt-4">
+            <p class="small">&copy; 2026 Sahara - Olympic Tech Project. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+    <script>
+        function toggleLanguage() {
+            const btn = document.getElementById('langBtn');
+            const mainTitle = document.getElementById('mainTitle');
+            if(btn.innerText === "اردو") {
+                btn.innerText = "English";
+                mainTitle.innerText = "اپنے ہنر کو اپنی کمائی بنائیں";
+            } else {
+                btn.innerText = "اردو";
+                mainTitle.innerText = "Turn Your Skill Into Financial Freedom";
+            }
+        }
+    </script>
+</body>
+</html>

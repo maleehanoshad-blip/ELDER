@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara | Maintenance Workers</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        :root { --site-bg: #F5E6CC; --accent: #4F46E5; }
+        body { background-color: var(--site-bg); font-family: sans-serif; padding-bottom: 50px; }
+        .provider-card { background: white; border-radius: 20px; padding: 20px; margin-bottom: 15px; border: none; transition: 0.3s; }
+        .btn-call { background: var(--accent); color: white; border-radius: 50px; font-weight: bold; border: none; padding: 10px 25px; text-decoration: none; }
+        .badge-tag { background: #EEF2FF; color: #4F46E5; font-size: 11px; font-weight: bold; padding: 5px 12px; border-radius: 50px; }
+        .back-btn { font-weight: 700; color: #333; text-decoration: none; margin-bottom: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<div class="container py-4">
+    <a href="index.html" class="back-btn"><i class="fa-solid fa-chevron-left me-2"></i>Back To Home Page</a>
+    <div class="mb-4">
+        <h2 class="fw-bold" id="mainTitle">Workers Near You</h2>
+       
+    </div>
+    <div id="workerList"></div>
+</div>
+
+<script>
+    const database = {
+        electrician: { title: "Expert Electricians", workers: [
+            { name: "Ali Electrician", info: "Wiring Expert", dist: "0.5 km", phone: "03001" },
+            { name: "Zubair Electric", info: "UPS Specialist", dist: "1.2 km", phone: "03002" },
+            { name: "Sajid Bijli Wala", info: "Motor Repairing", dist: "1.8 km", phone: "03003" },
+            { name: "Power Fixers", info: "Short Circuit Expert", dist: "2.5 km", phone: "03004" },
+            { name: "Aslam Repair", info: "Fan & LED expert", dist: "3.2 km", phone: "03005" },
+            { name: "Volt Master", info: "Industrial Wiring", dist: "4.0 km", phone: "03006" }
+        ]},
+        plumber: { title: "Expert Plumbers", workers: [
+            { name: "Kamran Plumber", info: "Leakage Expert", dist: "0.8 km", phone: "03111" },
+            { name: "Bashir & Sons", info: "Bathroom Fitting", dist: "1.4 km", phone: "03112" },
+            { name: "Quick Plumb", info: "Motor & Tank Fix", dist: "2.2 km", phone: "03113" },
+            { name: "Hydra Fixers", info: "Pipeline Cleaning", dist: "3.0 km", phone: "03114" },
+            { name: "Naseem Plumber", info: "Kitchen Expert", dist: "3.7 km", phone: "03115" },
+            { name: "City Plumbing", info: "Emergency Leakage", dist: "4.5 km", phone: "03116" }
+        ]},
+        water: { title: "Water Supply Services", workers: [
+            { name: "Al-Rehman Water", info: "Sweet Water Tanker", dist: "1.0 km", phone: "03221" },
+            { name: "Blue Water", info: "24/7 Delivery", dist: "2.0 km", phone: "03222" },
+            { name: "Pure Flow", info: "Bulk Tanker Service", dist: "3.0 km", phone: "03223" },
+            { name: "Saaf Pani", info: "Clean Drinking Water", dist: "3.5 km", phone: "03224" },
+            { name: "Water Express", info: "Fast Delivery", dist: "4.2 km", phone: "03225" },
+            { name: "Ocean Supply", info: "Affordable Rates", dist: "5.0 km", phone: "03226" }
+        ]},
+        acfix: { title: "AC Technicians", workers: [
+            { name: "Zaid AC Services", info: "Master Service", dist: "1.5 km", phone: "03331" },
+            { name: "Chill Point", info: "Gas Refill Specialist", dist: "2.1 km", phone: "03332" },
+            { name: "Cool Master", info: "Inverter Expert", dist: "3.0 km", phone: "03333" },
+            { name: "Ice Tech", info: "Installation expert", dist: "3.8 km", phone: "03334" },
+            { name: "AC Care Center", info: "Split AC Repair", dist: "4.5 km", phone: "03335" },
+            { name: "Perfect Cooling", info: "Compressor expert", dist: "5.5 km", phone: "03336" }
+        ]},
+        carpenter: { title: "Carpenters Near You", workers: [
+            { name: "Irfan Wood Works", info: "Furniture Repair", dist: "1.1 km", phone: "03441" },
+            { name: "Fine Wood Art", info: "Door & Lock Fix", dist: "1.9 km", phone: "03442" },
+            { name: "Nabeel Carpenter", info: "Kitchen Cabinets", dist: "2.7 km", phone: "03443" },
+            { name: "Modern Furniture", info: "Sofa Polishing", dist: "3.5 km", phone: "03444" },
+            { name: "Wood Master", info: "Home Renovation", dist: "4.2 km", phone: "03445" },
+            { name: "Expert Carpentry", info: "Custom Designs", dist: "5.0 km", phone: "03446" }
+        ]},
+        gas: { title: "Gas & Stove Repair", workers: [
+            { name: "Tanveer Gas Fixer", info: "Stove Specialist", dist: "0.6 km", phone: "03551" },
+            { name: "Safe Gas Repair", info: "Geyser Service", dist: "1.3 km", phone: "03552" },
+            { name: "Flame Master", info: "Pipeline Leakage", dist: "2.4 km", phone: "03553" },
+            { name: "Smart Gas Sol.", info: "New Stove Fitting", dist: "3.1 km", phone: "03554" },
+            { name: "Reliable Gas", info: "Burner Cleaning", dist: "4.0 km", phone: "03555" },
+            { name: "Quick Gas Fix", info: "Emergency Repair", dist: "4.8 km", phone: "03556" }
+        ]}
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('cat') || 'electrician';
+    const data = database[cat] || database['electrician'];
+
+    document.getElementById('mainTitle').innerText = data.title;
+    const listContainer = document.getElementById('workerList');
+    data.workers.forEach(w => {
+        listContainer.innerHTML += `
+            <div class="provider-card d-flex justify-content-between align-items-center shadow-sm">
+                <div>
+                    <span class="badge-tag mb-2 d-inline-block">Verified Professional</span>
+                    <h5 class="fw-bold mb-1">${w.name}</h5>
+                    <p class="mb-1 text-muted small">${w.info}</p>
+                    <p class="mb-0 small fw-bold text-primary"><i class="fa-solid fa-location-dot me-1"></i> ${w.dist} away</p>
+                </div>
+                <a href="tel:${w.phone}" class="btn btn-call shadow-sm"><i class="fa-solid fa-phone"></i> Call</a>
+            </div>
+        `;
+    });
+</script>
+</body>
+</html>

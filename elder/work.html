@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara | Our Masterpieces</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body { background-color: var(--site-bg); font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        :root { --site-bg: #F5E6CC; --accent: #4F46E5; --dark: #1e1b4b; }
+        body { background-color: var(--site-bg); font-family: 'Inter', sans-serif; color: #334155; }
+        
+        .hero-section { padding: 80px 0 40px; text-align: center; }
+        .hero-section h1 { font-weight: 850; font-size: 3.5rem; color: var(--dark); letter-spacing: -1px; }
+
+        /* Project Card Design */
+        .project-card { 
+            background: white; border-radius: 28px; overflow: hidden; 
+            border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            height: 100%; transition: all 0.4s ease;
+        }
+        .project-card:hover { transform: translateY(-12px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        
+        .img-box { position: relative; height: 250px; background: #e2e8f0; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .status-tag { 
+            position: absolute; top: 20px; right: 20px; 
+            background: #10b981; color: white; padding: 6px 16px; 
+            border-radius: 12px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px;
+        }
+
+        .project-body { padding: 30px; }
+        .service-cat { color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; }
+        .project-name { font-size: 22px; font-weight: 700; margin: 10px 0; color: var(--dark); }
+        .project-desc { font-size: 14.5px; line-height: 1.6; color: #64748b; }
+        
+        .client-info { 
+            margin-top: 20px; padding-top: 20px; border-top: 1px border-light; 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .stats-bar { background: var(--dark); color: white; padding: 70px 0; border-radius: 40px; margin: 80px 0; }
+        
+        .back-nav { position: sticky; top: 20px; left: 20px; z-index: 100; margin-bottom: -50px; }
+        .btn-home { background: white; padding: 12px 25px; border-radius: 50px; text-decoration: none; color: black; font-weight: 700; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+         footer { background: var(--footer-dark); color: #888; padding: 60px 0 30px; margin-top: 80px; }
+        .footer-logo { color: white; font-weight: 800; font-size: 24px; margin-bottom: 20px; display: block; }
+        /* Body se extra space hatane ke liye */
+body, html {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Side scrolling khatam karne ke liye */
+}
+
+footer {
+    width: 100%;
+    background: var(--footer-dark);
+    color: #888;
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    /* Ye line ensure karegi ke footer poora phaylay */
+    position: relative; 
+    left: 0;
+    right: 0;
+}
+    </style>
+</head>
+<body>
+   
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+<div class="container">
+    <div class="hero-section">
+        <h1>Quality Work Portfolio</h1>
+        <p class="text-muted fs-5">Karachi ke behtreen professionals ka tajurba, har project mein.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Electrical">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">Electrician</span>
+                    <h3 class="project-name">Smart Home Wiring</h3>
+                    <p class="project-desc">DHA Phase 6 bungalow mein modern automation aur complete DB dressing ka project.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: Ahmed House</span>
+                        <span class="text-primary small fw-bold">View Case Study</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/2219024/pexels-photo-2219024.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Maintenance">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">Plumbing</span>
+                    <h3 class="project-name">Luxury Bath Fitting</h3>
+                    <p class="project-desc">Gulshan-e-Iqbal apartment mein Italian sanitary fittings aur pipeline renovation.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: Marina Heights</span>
+                        <span class="text-primary small fw-bold">View Case Study</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/4352244/pexels-photo-4352244.jpeg?auto=compress&cs=tinysrgb&w=800" alt="AC">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">AC Technician</span>
+                    <h3 class="project-name">Industrial Chiller Service</h3>
+                    <p class="project-desc">Korangi Industrial Area mein heavy duty chiller units ki overhaul service.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: Textile Mill</span>
+                        <span class="text-primary small fw-bold">View Case Study</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/6444249/pexels-photo-6444249.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Carpenter">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">Carpenter</span>
+                    <h3 class="project-name">Custom Kitchen Setup</h3>
+                    <p class="project-desc">Nazimabad resident ke liye UV Sheet ka modern modular kitchen design aur installation.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: Syed Family</span>
+                        <span class="text-primary small fw-bold">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/48889/cleaning-washing-cleanup-the-internal-and-external-of-the-48889.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cleaning">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">Cleaning</span>
+                    <h3 class="project-name">Post-Construction Deep Cleaning</h3>
+                    <p class="project-desc">Bahria Town Karachi mein naye banay hue ghar ki complete deep sterilization aur cleaning.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: BTK Villa</span>
+                        <span class="text-primary small fw-bold">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+            <div class="project-card">
+                <div class="img-box">
+                    <img src="https://images.pexels.com/photos/6444268/pexels-photo-6444268.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Painting">
+                    <span class="status-tag">DONE</span>
+                </div>
+                <div class="project-body">
+                    <span class="service-cat">Painter</span>
+                    <h3 class="project-name">Full Home Exterior Painting</h3>
+                    <p class="project-desc">Clifton Block 4 mein weather-shield aur customized wall texture ka professional kaam.</p>
+                    <div class="client-info">
+                        <span class="small fw-bold text-dark">Client: Private Bungalow</span>
+                        <span class="text-primary small fw-bold">View Details</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats-bar shadow-lg">
+        <div class="row text-center gy-4">
+            <div class="col-md-3">
+                <h2 class="fw-bold">1,500+</h2>
+                <p class="text-white-50 small mb-0">Mukammal Projects</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="fw-bold">100%</h2>
+                <p class="text-white-50 small mb-0">Satisfied Clients</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="fw-bold">85+</h2>
+                <p class="text-white-50 small mb-0">Verified Technicians</p>
+            </div>
+            <div class="col-md-3">
+                <h2 class="fw-bold">24/7</h2>
+                <p class="text-white-50 small mb-0">Emergency Support</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer se pehle wala container yahan band hona chahiye -->
+</div> 
+
+<footer class="container-fluid"> <!-- container-fluid use karne se background full width ho jata hai -->
+    <div class="container text-center">
+        <span class="footer-logo">SAHARA</span>
+        <p class="mb-4">Building a better, more supported Pakistan, one home at a time.</p>
+        <div class="border-top border-secondary pt-4 mt-4">
+            <p class="small">&copy; 2026 Sahara - Olympic Tech Project. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

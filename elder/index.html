@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahara | Your Complete Home Partner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --site-bg: #F5E6CC;
+            --accent: #4F46E5;
+            --urgent: #E11D48;
+            --footer-dark: #1A1A1A;
+            --card-white: #FFFFFF;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: var(--site-bg);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar { background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .nav-link { font-weight: 700; color: #333 !important; margin: 0 8px; font-size: 14px; }
+        .lang-toggle { background: var(--accent); color: white; border-radius: 50px; padding: 6px 18px; border: none; font-weight: 700; }
+
+        /* --- HERO & VOICE --- */
+        .hero { text-align: center; padding: 40px 20px; }
+        .mic-trigger {
+            width: 100px; height: 100px; background: var(--card-white); border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 35px; color: var(--accent); box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            cursor: pointer; border: none; margin-bottom: 15px; transition: 0.3s;
+        }
+        .mic-trigger:active { transform: scale(0.9); background: #eee; }
+
+        /* Voice Overlay */
+        #voiceOverlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(79, 70, 229, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center;
+            z-index: 9999; color: white; text-align: center;
+        }
+        .pulse {
+            width: 80px; height: 80px; background: white; border-radius: 50%;
+            animation: pulse-animation 1.5s infinite; margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center; color: var(--accent);
+        }
+        @keyframes pulse-animation { 0% { box-shadow: 0 0 0 0px rgba(255,255,255,0.4); } 100% { box-shadow: 0 0 0 40px rgba(255,255,255,0); } }
+
+        /* --- CARDS --- */
+        .section-label { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #7c725d; margin: 40px 0 20px; display: flex; align-items: center; }
+        .section-label::after { content: ""; flex: 1; height: 1px; background: #dccfb8; margin-left: 15px; }
+        .service-card { background: var(--card-white); border-radius: 25px; padding: 25px 10px; text-align: center; transition: 0.3s; text-decoration: none !important; display: block; height: 100%; border: 1px solid rgba(0,0,0,0.03); box-shadow: 0 4px 10px rgba(0,0,0,0.02); }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .s-icon { font-size: 35px; color: var(--accent); margin-bottom: 12px; }
+        .urgent-section .s-icon { color: var(--urgent); }
+        .s-en { font-weight: 700; font-size: 16px; color: #111; display: block; }
+        .s-ur { font-family: 'Noto Nastaliq Urdu', serif; font-size: 15px; display: none; line-height: 2.2; color: #111; }
+
+        /* --- FOOTER FIX --- */
+        footer { 
+            background: var(--footer-dark); 
+            color: #888; 
+            padding: 60px 0 30px; 
+            margin-top: 80px; 
+            width: 100%;
+        }
+        .footer-logo { color: white; font-weight: 800; font-size: 24px; margin-bottom: 20px; display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- VOICE OVERLAY -->
+    <div id="voiceOverlay">
+        <div class="pulse"><i class="fa-solid fa-microphone fs-2"></i></div>
+        <h2 class="fw-bold" id="v-title">Listening...</h2>
+        <p id="v-desc">Main sun rahi hun, bolen aapko kya chahiye?</p>
+        <button class="btn btn-outline-light mt-3 rounded-pill" onclick="stopVoice()">Cancel</button>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-800 fs-3" href="index.html" style="color: var(--accent);">SAHARA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="partner.html">Become a Partner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-2"><button class="lang-toggle" id="langBtn" onclick="toggleLanguage()">اردو</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="hero">
+        <button class="mic-trigger" onclick="startVoice()"><i class="fa-solid fa-microphone"></i></button>
+        <h1 class="fw-800" id="mainTitle">Care & Support at Home</h1>
+        <p id="subTitle">Everything you need, delivered in one day.</p>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container mb-5">
+        <div class="section-label" id="label1">Urgent Fixes (Emergency)</div>
+        <div class="row g-3 urgent-section">
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=medicine" class="service-card">
+                    <i class="fa-solid fa-pills s-icon"></i>
+                    <span class="s-en">Medicine</span>
+                    <span class="s-ur">دوائی</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=glasses" class="service-card">
+                    <i class="fa-solid fa-glasses s-icon"></i>
+                    <span class="s-en">Glasses</span>
+                    <span class="s-ur">چشمے</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=mobile" class="service-card">
+                    <i class="fa-solid fa-mobile-screen s-icon"></i>
+                    <span class="s-en">Mobile</span>
+                    <span class="s-ur">موبائل</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=rashan" class="service-card">
+                    <i class="fa-solid fa-basket-shopping s-icon"></i>
+                    <span class="s-en">Rashan</span>
+                    <span class="s-ur">راشن</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=nurse" class="service-card">
+                    <i class="fa-solid fa-user-nurse s-icon"></i>
+                    <span class="s-en">Nurse</span>
+                    <span class="s-ur">ہوم نرس</span>
+                </a>
+            </div>
+            <div class="col-6 col-md-4">
+                <a href="service-list.html?cat=laundry" class="service-card">
+                    <i class="fa-solid fa-shirt s-icon"></i>
+                    <span class="s-en">Laundry</span>
+                    <span class="s-ur">لانڈری</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="section-label" id="label2">Maintenance Services</div>
+        <div class="row g-3">
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=electrician" class="service-card">
+                    <i class="fa-solid fa-bolt s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">Electrician</span>
+                    <span class="s-ur">بجلی والا</span>
+                </a>
+            </div>
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=plumber" class="service-card">
+                    <i class="fa-solid fa-faucet s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">Plumber</span>
+                    <span class="s-ur">پلمبر</span>
+                </a>
+            </div>
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=water" class="service-card">
+                    <i class="fa-solid fa-truck-droplet s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">Water</span>
+                    <span class="s-ur">پانی</span>
+                </a>
+            </div>
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=acfix" class="service-card">
+                    <i class="fa-solid fa-snowflake s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">AC Fix</span>
+                    <span class="s-ur">اے سی</span>
+                </a>
+            </div>
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=carpenter" class="service-card">
+                    <i class="fa-solid fa-hammer s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">Carpenter</span>
+                    <span class="s-ur">کارپینٹر</span>
+                </a>
+            </div>
+            <div class="col-4 col-md-2">
+                <a href="maintenance.html?cat=gas" class="service-card">
+                    <i class="fa-solid fa-fire s-icon" style="color: #4F46E5;"></i>
+                    <span class="s-en">Gas</span>
+                    <span class="s-ur">گیس</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER (Full Width) -->
+    <footer class="container-fluid">
+        <div class="container text-center">
+            <span class="footer-logo">SAHARA</span>
+            <p class="mb-4">Building a better, more supported Pakistan, one home at a time.</p>
+            <div class="border-top border-secondary pt-4 mt-4">
+                <p class="small">&copy; 2026 Sahara - Olympic Tech Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isUrdu = false;
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+        if (recognition) {
+            recognition.continuous = false;
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript.toLowerCase();
+                
+                // Voice Command Logic
+                if(transcript.includes('electrician') || transcript.includes('bijli') || transcript.includes('بجلی')) {
+                    window.location.href = 'maintenance.html?cat=electrician';
+                } else if(transcript.includes('plumber') || transcript.includes('پلمبر')) {
+                    window.location.href = 'maintenance.html?cat=plumber';
+                } else if(transcript.includes('medicine') || transcript.includes('dawaii') || transcript.includes('دوائی')) {
+                    window.location.href = 'service-list.html?cat=medicine';
+                } else {
+                    alert("Heard: " + transcript);
+                    stopVoice();
+                }
+            };
+            recognition.onerror = (e) => {
+                console.error(e);
+                stopVoice();
+            };
+            recognition.onend = () => stopVoice();
+        }
+
+        function startVoice() {
+            if(!recognition) {
+                alert("Aapka browser voice support nahi karta. Chrome use karein.");
+                return;
+            }
+            document.getElementById('voiceOverlay').style.display = 'flex';
+            recognition.lang = isUrdu ? 'ur-PK' : 'en-US';
+            recognition.start();
+        }
+
+        function stopVoice() {
+            if(recognition) recognition.stop();
+            document.getElementById('voiceOverlay').style.display = 'none';
+        }
+
+        function toggleLanguage() {
+            isUrdu = !isUrdu;
+            const ens = document.querySelectorAll('.s-en');
+            const urs = document.querySelectorAll('.s-ur');
+            const mainTitle = document.getElementById('mainTitle');
+            const subTitle = document.getElementById('subTitle');
+            const label1 = document.getElementById('label1');
+            const label2 = document.getElementById('label2');
+            
+            if(isUrdu) {
+                ens.forEach(e => e.style.display = 'none');
+                urs.forEach(u => u.style.display = 'block');
+                mainTitle.innerText = "گھر کی تمام سہولیات";
+                subTitle.innerText = "ایک ہی دن میں آپ کی دہلیز پر";
+                label1.innerText = "فوری ضرورت (ایمرجنسی)";
+                label2.innerText = "گھر کی مرمت";
+                document.getElementById('langBtn').innerText = "English";
+            } else {
+                ens.forEach(e => e.style.display = 'block');
+                urs.forEach(u => u.style.display = 'none');
+                mainTitle.innerText = "Care & Support at Home";
+                subTitle.innerText = "Everything you need, delivered in one day.";
+                label1.innerText = "Urgent Fixes (Emergency)";
+                label2.innerText = "Maintenance Services";
+                document.getElementById('langBtn').innerText = "اردو";
+            }
+        }
+    </script>
+</body>
+</html>
